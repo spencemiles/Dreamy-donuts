@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dreamy Donuts - Taste the Magic</title>
+    <meta name="description" content="Handcrafted assorted donuts made with love & a pinch of magic. Order now for delivery in Nairobi!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --pink: #FF69B4;
+            --light-pink: #FDAEC8;
+            --cream: #FFF5E1;
+            --chocolate: #5C4033;
+            --white: #FFFFFF;
+            --sprinkle-blue: #A2D2FF;
+            --sprinkle-green: #BDE0FE;
+            --sprinkle-yellow: #FFD166;
+            --sprinkle-purple: #CDB4DB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cream);
+            color: var(--chocolate);
+            overflow-x: hidden;
+            position: relative;
+            padding-top: 80px; /* Space for fixed nav */
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            color: var(--pink);
+        }
+
+        /* Sprinkle Background Animation */
+        .sprinkles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .sprinkle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: float 15s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+
+        /* Navigation Bar - Fixed at top */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #ffffff;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--pink);
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        #navMenu {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+            gap: 5px;
+        }
+
+        #navMenu li {
+            transition: all 0.3s;
+        }
+
+        #navMenu a {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            color: var(--chocolate);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: all 0.3s;
+        }
+
+        #navMenu a:hover {
+            background-color: var(--light-pink);
+            color: var(--white);
+        }
+
+        #navMenu i {
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+
+        /* Mobile Navigation */
+        @media (max-width: 768px) {
+            #navMenu {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: white;
+                justify-content: space-around;
+                padding: 10px 0;
+                box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+                z-index: 1000;
+            }
+
+            #navMenu a {
+                flex-direction: column;
+                padding: 8px 10px;
+                font-size: 0.7rem;
+                border-radius: 0;
+            }
+
+            #navMenu i {
+                margin-right: 0;
+                margin-bottom: 5px;
+                font-size: 1.2rem;
+            }
+
+            #navMenu span {
+                display: block;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .logo i {
+                font-size: 1.5rem;
+            }
+
+            body {
+                padding-bottom: 70px; /* Space for bottom nav */
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(255, 105, 180, 0.7), rgba(253, 174, 200, 0.7)), 
+                        url('https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1287&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" fill="%23FFF5E1"/><path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" fill="%23FFF5E1"/><path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" fill="%23FFF5E1"/></svg>');
+            background-size: cover;
+            background-repeat: no-repeat;
+            transform: rotate(180deg);
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: bounce 2s infinite alternate;
+        }
+
+        @keyframes bounce {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 2.5rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background-color: var(--pink);
+            color: var(--white);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+        }
+
+        .btn:hover {
+            background-color: var(--light-pink);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-secondary {
+            background-color: var(--cream);
+            color: var(--pink);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--white);
+        }
+
+        /* Floating Donut Animation */
+        .floating-donut {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            animation: floatDonut 15s linear infinite;
+            z-index: 1;
+            opacity: 0.8;
+        }
+
+        @keyframes floatDonut {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-50px) rotate(180deg);
+            }
+            100% {
+                transform: translateY(0) rotate(360deg);
+            }
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            display: inline-block;
+            background: linear-gradient(to right, var(--pink), var(--light-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--pink), var(--light-pink));
+            border-radius: 2px;
+        }
+
+        /* About Us Section */
+        .about-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Sweetly Gallery Section */
+        .gallery-section {
+            background-color: var(--light-pink);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            aspect-ratio: 1/1;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            color: white;
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        /* Donut Grid */
+        .donut-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .donut-card {
+            background-color: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .donut-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .donut-card:hover .donut-img {
+            transform: scale(1.05);
+        }
+
+        .donut-img-container {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .donut-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .donut-info {
+            padding: 1.5rem;
+        }
+
+        .donut-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--chocolate);
+        }
+
+        .donut-info p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .donut-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .price {
+            font-weight: 600;
+            color: var(--pink);
+            font-size: 1.2rem;
+        }
+
+        .extra-tag {
+            background-color: var(--sprinkle-yellow);
+            color: var(--chocolate);
+            padding: 0.2rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Pricing Section */
+        .pricing-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-box {
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            flex: 1;
+            min-width: 250px;
+            max-width: 350px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .pricing-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(to right, var(--pink), var(--light-pink));
+        }
+
+        .pricing-box h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--chocolate);
+        }
+
+        .price-large {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--pink);
+            margin: 1.5rem 0;
+        }
+
+        .price-large span {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .donut-quantity {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .donut-icon {
+            width: 30px;
+            height: 30px;
+            background-color: var(--cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--pink);
+        }
+
+        /* TikTok Section */
+        .tiktok-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .tiktok-carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 1.5rem;
+            padding: 1rem 0;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE and Edge */
+        }
+
+        .tiktok-carousel::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+
+        .tiktok-video {
+            scroll-snap-align: start;
+            flex: 0 0 300px;
+            height: 500px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .tiktok-video iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .tiktok-handle {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .tiktok-handle a {
+            color: var(--pink);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tiktok-handle i {
+            font-size: 1.5rem;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-methods {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background-color: var(--white);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            min-width: 200px;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .contact-card i {
+            font-size: 2rem;
+            color: var(--pink);
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--chocolate);
+        }
+
+        .contact-card p, .contact-card a {
+            color: #666;
+            text-decoration: none;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: var(--white);
+            border-radius: 50%;
+            color: var(--pink);
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .social-links a:hover {
+            background-color: var(--pink);
+            color: var(--white);
+            transform: translateY(-5px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--pink);
+            color: var(--white);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-text {
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-social a {
+            color: var(--white);
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .footer-social a:hover {
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* WhatsApp Button */
+   .whatsapp-btn {
+    position: fixed;
+    bottom: 1in; /* 1 inch from the bottom */
+    right: 0.1in;  /* 1 inch from the right */
+    background-color: #25D366;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    transition: all 0.3s;
+    text-decoration: none;
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: var(--cream);
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: modalFadeIn 0.3s;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px dashed var(--light-pink);
+        }
+
+        .modal-header h3 {
+            font-size: 1.8rem;
+            color: var(--pink);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--pink);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--chocolate);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--light-pink);
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--pink);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.2);
+        }
+
+        .toggle-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: var(--pink);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .donut-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .pricing-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .pricing-box {
+                max-width: 100%;
+                width: 100%;
+            }
+            
+            .tiktok-video {
+                flex: 0 0 250px;
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+            }
+            
+            .donut-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tiktok-video {
+                flex: 0 0 200px;
+                height: 350px;
+            }
+            
+            .modal-content {
+                padding: 1.5rem;
+            }
+            
+            .modal-header h3 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-2 {
+            transition-delay: 0.4s;
+        }
+
+        .delay-3 {
+            transition-delay: 0.6s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sprinkle Background -->
+    <div class="sprinkles" id="sprinkles"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-donut"></i>
+                <span>Dreamy Donuts</span>
+            </a>
+            <ul id="navMenu">
+                <li><a href="#home"><i class="fas fa-home"></i><span>Home</span></a></li>
+                <li><a href="#donuts"><i class="fas fa-cookie-bite"></i><span>Donuts</span></a></li>
+                <li><a href="#pricing"><i class="fas fa-shopping-cart"></i><span>Order Now</span></a></li>
+                <li><a href="#sweetly"><i class="fas fa-heart"></i><span>Sweetly</span></a></li>
+                <li><a href="#about"><i class="fas fa-info-circle"></i><span>About</span></a></li>
+                <li><a href="#contact"><i class="fas fa-envelope"></i><span>Contact</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="floating-donut" style="top: 20%; left: 10%; background-image: url('https://cdn-icons-png.flaticon.com/512/3081/3081840.png');"></div>
+        <div class="floating-donut" style="top: 70%; left: 80%; background-image: url('https://cdn-icons-png.flaticon.com/512/3081/3081840.png'); transform: rotate(45deg);"></div>
+        <div class="floating-donut" style="top: 30%; left: 75%; background-image: url('https://cdn-icons-png.flaticon.com/512/3081/3081840.png'); transform: rotate(90deg);"></div>
+        
+        <div class="hero-content fade-in">
+            <h1>Taste the Dream</h1>
+            <p>Handcrafted assorted donuts made with love & a pinch of magic.</p>
+            <a href="#donuts" class="btn">View Donuts</a>
+        </div>
+    </section>
+
+    <!-- Donut Showcase Section -->
+    <section id="donuts">
+        <div class="section-title">
+            <h2>Our Assorted Flavors</h2>
+        </div>
+        
+        <div class="donut-grid">
+            <!-- Donut 1 -->
+            <div class="donut-card fade-in">
+                <div class="donut-img-container">
+                    <img src="https://twosugarbugs.com/wp-content/uploads/2024/02/sprinkle-donuts-vanilla-glaze-FI-720x720.jpg" alt="White Chocolate Donut" class="donut-img">
+                </div>
+                <div class="donut-info">
+                    <h3>White Chocolate</h3>
+                    <p>Creamy white chocolate glaze with colorful sprinkles</p>
+                    <div class="donut-price">
+                        <span class="price">600 Ksh</span>
+                        <button class="btn btn-secondary order-btn" data-donut="White Chocolate">Order Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Donut 2 -->
+            <div class="donut-card fade-in delay-1">
+                <div class="donut-img-container">
+                    <img src="https://images.unsplash.com/photo-1551106652-a5bcf4b29ab6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1287&q=80" alt="Dark Chocolate Donut" class="donut-img">
+                </div>
+                <div class="donut-info">
+                    <h3>Dark Chocolate</h3>
+                    <p>Rich dark chocolate with a hint of sea salt</p>
+                    <div class="donut-price">
+                        <span class="price">600 Ksh</span>
+                        <button class="btn btn-secondary order-btn" data-donut="Dark Chocolate">Order Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Donut 3 -->
+            <div class="donut-card fade-in delay-2">
+                <div class="donut-img-container">
+                    <img src="https://images.unsplash.com/photo-1514517220017-8ce97a34a7b6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1287&q=80" alt="Glazed Donut" class="donut-img">
+                </div>
+                <div class="donut-info">
+                    <h3>Glazed</h3>
+                    <p>Classic sweet glaze that melts in your mouth</p>
+                    <div class="donut-price">
+                        <span class="price">600 Ksh</span>
+                        <button class="btn btn-secondary order-btn" data-donut="Glazed">Order Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Donut 4 -->
+            <div class="donut-card fade-in">
+                <div class="donut-img-container">
+                    <img src="https://www.chowhound.com/img/gallery/coconut-baked-donuts-recipe/intro-1718813749.jpg" alt="Coconut Flavor Donut" class="donut-img">
+                </div>
+                <div class="donut-info">
+                    <h3>Coconut Flavor</h3>
+                    <p>Tropical coconut glaze with toasted coconut flakes</p>
+                    <div class="donut-price">
+                        <span class="price">600 Ksh</span>
+                        <button class="btn btn-secondary order-btn" data-donut="Coconut Flavor">Order Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Donut 5 -->
+            <div class="donut-card fade-in delay-1">
+                <div class="donut-img-container">
+                    <img src="https://www.averiecooks.com/wp-content/uploads/2024/11/gingerbreaddonuts-18.jpg" alt="Cinnamon Donut" class="donut-img">
+                </div>
+                <div class="donut-info">
+                    <h3>Cinnamon</h3>
+                    <p>Warm cinnamon sugar coating for a cozy treat</p>
+                    <div class="donut-price">
+                        <span class="price">600 Ksh</span>
+                        <button class="btn btn-secondary order-btn" data-donut="Cinnamon">Order Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Donut 6 -->
+            <div class="donut-card fade-in delay-2">
+                <div class="donut-img-container">
+                    <img src="https://www.veggieinspired.com/wp-content/uploads/2021/04/vegan-chocolate-donuts-featured.jpg" alt="Strawberry Glazed Donut" class="donut-img">
+                </div>
+                <div class="donut-info">
+                    <h3>Strawberry Glazed</h3>
+                    <p>Sweet strawberry glaze with freeze-dried berries</p>
+                    <div class="donut-price">
+                        <span class="price">600 Ksh</span>
+                        <button class="btn btn-secondary order-btn" data-donut="Strawberry Glazed">Order Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Donut 7 -->
+            <div class="donut-card fade-in">
+                <div class="donut-img-container">
+                    <img src="https://bakerbynature.com/wp-content/uploads/2016/03/IMG_7700-7-2.jpg" alt="Oreo Biscuit Donut" class="donut-img">
+                </div>
+                <div class="donut-info">
+                    <h3>Oreo Biscuit</h3>
+                    <p>Creamy Oreo filling with crushed cookies on top</p>
+                    <div class="donut-price">
+                        <span class="price">700 Ksh</span>
+                        <span class="extra-tag">+100 Ksh extra</span>
+                        <button class="btn btn-secondary order-btn" data-donut="Oreo Biscuit">Order Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Donut 8 -->
+            <div class="donut-card fade-in delay-1">
+                <div class="donut-img-container">
+                    <img src="https://www.christinascucina.com/wp-content/uploads/2014/01/IMG_4471.jpg" alt="Normal Donut" class="donut-img">
+                </div>
+                <div class="donut-info">
+                    <h3>Classic Donut</h3>
+                    <p>Simple, sweet, and perfectly fluffy</p>
+                    <div class="donut-price">
+                        <span class="price">500 Ksh</span>
+                        <button class="btn btn-secondary order-btn" data-donut="Classic Donut">Order Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" style="background-color: var(--light-pink);">
+        <div class="section-title">
+            <h2>Sweet Prices for Sweeter Moments</h2>
+        </div>
+        
+        <div class="pricing-container">
+            <!-- Box of 6 -->
+            <div class="pricing-box fade-in">
+                <h3>Box of 6 Donuts</h3>
+                <div class="price-large">600 <span>Ksh</span></div>
+                <p>Perfect for a small treat or personal indulgence</p>
+                <div class="donut-quantity">
+                    <div class="donut-icon"><i class="fas fa-donut"></i></div>
+                    <div class="donut-icon"><i class="fas fa-donut"></i></div>
+                    <div class="donut-icon"><i class="fas fa-donut"></i></div>
+                    <div class="donut-icon"><i class="fas fa-donut"></i></div>
+                    <div class="donut-icon"><i class="fas fa-donut"></i></div>
+                    <div class="donut-icon"><i class="fas fa-donut"></i></div>
+                </div>
+                <button class="btn order-box-btn" data-box="Box of 6 Donuts" data-price="600">Order Now</button>
+            </div>
+            
+            <!-- Box of 8 -->
+            <div class="pricing-box fade-in delay-1">
+                <h3>Box of 8 Donuts</h3>
+                <div class="price-large">800 <span>Ksh</span></div>
+                <p>Great for sharing with friends or family</p>
+                <div class="donut-quantity">
+                    <div class="donut-icon"><i class="fas fa-donut"></i></div>
+                    <div class="donut-icon"><i class="fas fa-donut"></i></div>
+                    <div class="donut-icon"><i class="fas fa-donut"></i></div>
+                    <div class="donut-icon"><i class="fas fa-donut"></i></div>
+                    <div class="donut-icon"><i class="fas fa-donut"></i></div>
+                    <div class="donut-icon"><i class="fas fa-donut"></i></div>
+                    <div class="donut-icon"><i class="fas fa-donut"></i></div>
+                    <div class="donut-icon"><i class="fas fa-donut"></i></div>
+                </div>
+                <button class="btn order-box-btn" data-box="Box of 8 Donuts" data-price="800">Order Now</button>
+            </div>
+            
+            <!-- Box of 12 -->
+            <div class="pricing-box fade-in delay-2">
+                <h3>Box of 12 Donuts</h3>
+                <div class="price-large">1000 <span>Ksh</span></div>
+                <p>Best value for parties or special occasions</p>
+                <div class="donut-quantity">
+                    <div class="donut-icon"><i class="fas fa-donut"></i></div>
+                    <div class="donut-icon"><i class="fas fa-donut"></i></div>
+                    <div class="donut-icon"><i class="fas fa-donut"></i></div>
+                    <div class="donut-icon"><i class="fas fa-donut"></i></div>
+                    <div class="donut-icon"><i class="fas fa-donut"></i></div>
+                    <div class="donut-icon"><i class="fas fa-donut"></i></div>
+                    <div class="donut-icon"><i class="fas fa-donut"></i></div>
+                    <div class="donut-icon"><i class="fas fa-donut"></i></div>
+                    <div class="donut-icon"><i class="fas fa-donut"></i></div>
+                    <div class="donut-icon"><i class="fas fa-donut"></i></div>
+                    <div class="donut-icon"><i class="fas fa-donut"></i></div>
+                    <div class="donut-icon"><i class="fas fa-donut"></i></div>
+                </div>
+                <button class="btn order-box-btn" data-box="Box of 12 Donuts" data-price="1000">Order Now</button>
+            </div>
+        </div>
+        
+        <p style="text-align: center; margin-top: 3rem; font-size: 1.2rem; font-weight: 600; color: var(--chocolate);" class="fade-in delay-3">
+            Let us pack your joy in a box! 🎁
+        </p>
+    </section>
+
+    <!-- Sweetly Gallery Section -->
+    <section id="sweetly" class="gallery-section">
+        <div class="section-title">
+            <h2>Sweetly</h2>
+            <p>Our delicious creations in all their glory</p>
+        </div>
+        
+        <div class="gallery-grid">
+            <!-- Gallery Item 1 -->
+            <div class="gallery-item fade-in">
+                <img src="https://merrittsbakery.com/images/product_images/catalog/breakfast/Donuts,%20White%20Sprinkled%20Donut.jpg" alt="White Chocolate Donut">
+                <div class="gallery-caption">
+                    <h3>White Chocolate Dream</h3>
+                    <p>With rainbow sprinkles</p>
+                </div>
+            </div>
+            
+            <!-- Gallery Item 2 -->
+            <div class="gallery-item fade-in delay-1">
+                <img src="https://www.bostongirlbakes.com/wp-content/uploads/2022/10/Chocolate-Frosted-Donuts-High-Res-68.jpg" alt="Dark Chocolate Donut">
+                <div class="gallery-caption">
+                    <h3>Midnight Chocolate</h3>
+                    <p>Rich dark chocolate glaze</p>
+                </div>
+            </div>
+            
+            <!-- Gallery Item 3 -->
+            <div class="gallery-item fade-in delay-2">
+                <img src="https://images.unsplash.com/photo-1514517220017-8ce97a34a7b6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1287&q=80" alt="Glazed Donut">
+                <div class="gallery-caption">
+                    <h3>Classic Glazed</h3>
+                    <p>Simple perfection</p>
+                </div>
+            </div>
+            
+            <!-- Gallery Item 4 -->
+            <div class="gallery-item fade-in">
+                <img src="https://www.cookingclassy.com/wp-content/uploads/2018/01/baked-coconut-donuts-11-500x375.jpg" alt="Coconut Donut">
+                <div class="gallery-caption">
+                    <h3>Tropical Coconut</h3>
+                    <p>Toasted coconut flakes</p>
+                </div>
+            </div>
+            
+            <!-- Gallery Item 5 -->
+            <div class="gallery-item fade-in delay-1">
+                <img src="https://www.tablefortwoblog.com/wp-content/uploads/2012/07/cinnamon-sugar-donuts-1.jpg" alt="Cinnamon Donut">
+                <div class="gallery-caption">
+                    <h3>Cinnamon Sugar</h3>
+                    <p>Warm and comforting</p>
+                </div>
+            </div>
+            
+            <!-- Gallery Item 6 -->
+            <div class="gallery-item fade-in delay-2">
+                <img src="https://gentletummy.com/wp-content/uploads/2024/05/gentle-tummy-gluten-free-baked-strawberry-donuts-glaze-recipe-2.jpg" alt="Strawberry Donut">
+                <div class="gallery-caption">
+                    <h3>Berry Bliss</h3>
+                    <p>Strawberry glaze</p>
+                </div>
+            </div>
+            
+            <!-- Gallery Item 7 -->
+            <div class="gallery-item fade-in">
+                <img src="https://saltandbaker.com/wp-content/uploads/2021/09/Oreo-donuts-featured.jpg" alt="Oreo Donut">
+                <div class="gallery-caption">
+                    <h3>Cookie Monster</h3>
+                    <p>Oreo cookie delight</p>
+                </div>
+            </div>
+            
+            <!-- Gallery Item 8 -->
+            <div class="gallery-item fade-in delay-1">
+                <img src="https://tapcom-live.ams3.cdn.digitaloceanspaces.com/media/cache/33/72/3372a79242213c63e529632d28dc2199.jpg" alt="Assorted Donuts">
+                <div class="gallery-caption">
+                    <h3>Dreamy Dozen</h3>
+                    <p>Our signature assortment</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="about-section">
+        <div class="about-text fade-in">
+            <h2>Our Sweet Story</h2>
+            <p style="margin: 1.5rem 0; line-height: 1.6;">
+                Dreamy Donuts began in 2020 as a small home bakery in Nairobi, born from our founder's passion for creating joyful, delicious treats. What started as weekend baking experiments quickly grew into a beloved local business as friends and neighbors fell in love with our fluffy, flavorful donuts.
+            </p>
+            <p style="margin: 1.5rem 0; line-height: 1.6;">
+                We believe in using only the finest ingredients - premium flour, real dairy, and the highest quality chocolates and flavors. Every donut is handcrafted with care, ensuring that perfect texture and taste in every bite.
+            </p>
+            <p style="margin: 1.5rem 0; line-height: 1.6;">
+                Our mission is simple: to spread happiness one donut at a time. Whether it's your morning coffee companion, a special celebration treat, or just because - we're here to make your day sweeter!
+            </p>
+        </div>
+        <div class="about-image fade-in delay-1">
+            <img src="https://images.unsplash.com/photo-1603532648955-039310d9ed75?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1287&q=80" alt="Our donut kitchen">
+        </div>
+    </section>
+
+    <!-- TikTok Section -->
+    <section id="tiktok">
+        <div class="section-title">
+            <h2>Watch the Magic</h2>
+        </div>
+        
+        <div class="tiktok-container">
+            <div class="tiktok-carousel">
+                <!-- TikTok Video 1 -->
+                <div class="tiktok-video">
+                    <iframe src="https://www.tiktok.com/embed/v2/7326914567898762241" frameborder="0" allowfullscreen></iframe>
+                </div>
+                
+                <!-- TikTok Video 2 -->
+                <div class="tiktok-video">
+                    <iframe src="https://www.tiktok.com/embed/v2/7326914567898762242" frameborder="0" allowfullscreen></iframe>
+                </div>
+                
+                <!-- TikTok Video 3 -->
+                <div class="tiktok-video">
+                    <iframe src="https://www.tiktok.com/embed/v2/7326914567898762243" frameborder="0" allowfullscreen></iframe>
+                </div>
+                
+                <!-- TikTok Video 4 -->
+                <div class="tiktok-video">
+                    <iframe src="https://www.tiktok.com/embed/v2/7326914567898762244" frameborder="0" allowfullscreen></iframe>
+                </div>
+                
+                <!-- TikTok Video 5 -->
+                <div class="tiktok-video">
+                    <iframe src="https://www.tiktok.com/embed/v2/7326914567898762245" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </div>
+            
+            <div class="tiktok-handle fade-in delay-1">
+                <a href="https://www.tiktok.com/@dreamy.donuts1" target="_blank">
+                    <i class="fab fa-tiktok"></i>
+                    @dreamy.donuts1
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background-color: var(--white);">
+        <div class="section-title">
+            <h2>Let's Chat!</h2>
+        </div>
+        
+        <div class="contact-container">
+            <p class="fade-in" style="max-width: 600px; margin: 0 auto 2rem; font-size: 1.1rem;">
+                Have questions about our donuts or want to place a custom order? Reach out to us through any of these channels!
+            </p>
+            
+            <div class="contact-methods">
+                <div class="contact-card fade-in">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>WhatsApp</h3>
+                    <p>+254 794 367 800</p>
+                    <a href="https://wa.me/254794367800" target="_blank">Send Message</a>
+                </div>
+                
+                <div class="contact-card fade-in delay-1">
+                    <i class="fas fa-phone"></i>
+                    <h3>Call Us</h3>
+                    <p>0794 367 800</p>
+                </div>
+                
+                <div class="contact-card fade-in delay-2">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>dreamy.donuts@gmail.com</p>
+                </div>
+            </div>
+            
+            <div class="social-links fade-in delay-3">
+                <a href="https://www.tiktok.com/@dreamy.donuts1" target="_blank"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.instagram.com/dreamy.donuts" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/dreamy.donuts" target="_blank"><i class="fab fa-facebook"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo fade-in">
+                <i class="fas fa-donut"></i> Dreamy Donuts
+            </div>
+            <p class="footer-text fade-in delay-1">
+                Baked with love, sprinkled with joy.<br>
+                Nairobi's most magical donuts delivered to your doorstep.
+            </p>
+            <div class="footer-social fade-in delay-2">
+                <a href="https://www.tiktok.com/@dreamy.donuts1" target="_blank"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.instagram.com/dreamy.donuts" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/254794367800" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p class="copyright fade-in delay-3">
+                Copyright © 2025 Dreamy Donuts. All rights reserved.<br>
+                Follow us @dreamy.donuts1
+            </p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/254794367800" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+<br>
+<br>
+<br>
+    <!-- Order Modal -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalDonutTitle">Order Donuts</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            
+            <form id="orderForm">
+                <div class="form-group">
+                    <label for="donutType">Donut Type</label>
+                    <input type="text" id="donutType" name="donutType" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="quantity">Quantity</label>
+                    <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="deliveryTime">Delivery Date & Time</label>
+                    <input type="datetime-local" id="deliveryTime" name="deliveryTime" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="deliveryLocation">Delivery Location</label>
+                    <textarea id="deliveryLocation" name="deliveryLocation" rows="2" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Is this for a special occasion?</label>
+                    <div class="toggle-group">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="hasOccasion">
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <span id="occasionLabel">No</span>
+                    </div>
+                    <input type="text" id="occasionDescription" name="occasionDescription" placeholder="Describe the occasion (e.g. Birthday)" style="display: none; margin-top: 0.5rem;">
+                </div>
+                
+                <div class="form-group">
+                    <label>Is this a surprise?</label>
+                    <div class="toggle-group">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="isSurprise">
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <span id="surpriseLabel">No</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerName">Your Name (Optional)</label>
+                    <input type="text" id="customerName" name="customerName">
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerPhone">Phone Number (Optional)</label>
+                    <input type="tel" id="customerPhone" name="customerPhone">
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelOrder">Cancel</button>
+                    <button type="submit" class="btn" id="submitOrder">Send to WhatsApp</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Create sprinkles
+        function createSprinkles() {
+            const sprinklesContainer = document.getElementById('sprinkles');
+            const colors = ['var(--sprinkle-blue)', 'var(--sprinkle-green)', 'var(--sprinkle-yellow)', 'var(--sprinkle-purple)', 'var(--light-pink)'];
+            
+            for (let i = 0; i < 50; i++) {
+                const sprinkle = document.createElement('div');
+                sprinkle.classList.add('sprinkle');
+                
+                // Random properties
+                const size = Math.random() * 10 + 5;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const left = Math.random() * 100;
+                const animationDuration = Math.random() * 20 + 10;
+                const animationDelay = Math.random() * 5;
+                
+                sprinkle.style.width = `${size}px`;
+                sprinkle.style.height = `${size}px`;
+                sprinkle.style.backgroundColor = color;
+                sprinkle.style.left = `${left}%`;
+                sprinkle.style.top = `${Math.random() * 100}%`;
+                sprinkle.style.animationDuration = `${animationDuration}s`;
+                sprinkle.style.animationDelay = `${animationDelay}s`;
+                
+                sprinklesContainer.appendChild(sprinkle);
+            }
+        }
+        
+        // Scroll animations
+        function setupScrollAnimations() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            fadeElements.forEach(element => {
+                observer.observe(element);
+            });
+        }
+        
+        // Order modal functionality
+        function setupOrderModal() {
+            const orderButtons = document.querySelectorAll('.order-btn, .order-box-btn');
+            const modal = document.getElementById('orderModal');
+            const closeModal = document.getElementById('closeModal');
+            const cancelOrder = document.getElementById('cancelOrder');
+            const orderForm = document.getElementById('orderForm');
+            const donutTypeInput = document.getElementById('donutType');
+            const modalDonutTitle = document.getElementById('modalDonutTitle');
+            const hasOccasion = document.getElementById('hasOccasion');
+            const occasionDescription = document.getElementById('occasionDescription');
+            const occasionLabel = document.getElementById('occasionLabel');
+            const isSurprise = document.getElementById('isSurprise');
+            const surpriseLabel = document.getElementById('surpriseLabel');
+            
+            // Toggle occasion description
+            hasOccasion.addEventListener('change', () => {
+                if (hasOccasion.checked) {
+                    occasionDescription.style.display = 'block';
+                    occasionLabel.textContent = 'Yes';
+                } else {
+                    occasionDescription.style.display = 'none';
+                    occasionLabel.textContent = 'No';
+                }
+            });
+            
+            // Toggle surprise label
+            isSurprise.addEventListener('change', () => {
+                surpriseLabel.textContent = isSurprise.checked ? 'Yes' : 'No';
+            });
+            
+            // Open modal
+            orderButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const donutName = button.getAttribute('data-donut') || button.getAttribute('data-box');
+                    const isBox = button.classList.contains('order-box-btn');
+                    
+                    donutTypeInput.value = donutName;
+                    modalDonutTitle.textContent = isBox ? `Order ${donutName}` : `Order ${donutName} Donuts`;
+                    modal.style.display = 'block';
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            // Close modal
+            function closeModalFunc() {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                orderForm.reset();
+                occasionDescription.style.display = 'none';
+                occasionLabel.textContent = 'No';
+                surpriseLabel.textContent = 'No';
+            }
+            
+            closeModal.addEventListener('click', closeModalFunc);
+            cancelOrder.addEventListener('click', closeModalFunc);
+            
+            // Close when clicking outside modal
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModalFunc();
+                }
+            });
+            
+            // Form submission
+            orderForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const formData = new FormData(orderForm);
+                const data = Object.fromEntries(formData.entries());
+                
+                // Prepare WhatsApp message
+                let message = `New Dreamy Donuts Order:\n`;
+                message += `- Donut Type: ${data.donutType}\n`;
+                message += `- Quantity: ${data.quantity}\n`;
+                message += `- Delivery Time: ${new Date(data.deliveryTime).toLocaleString()}\n`;
+                message += `- Location: ${data.deliveryLocation}\n`;
+                message += `- Occasion: ${hasOccasion.checked ? 'Yes - "' + data.occasionDescription + '"' : 'No'}\n`;
+                message += `- Surprise: ${isSurprise.checked ? 'Yes' : 'No'}\n`;
+                if (data.customerName) message += `- Customer Name: ${data.customerName}\n`;
+                if (data.customerPhone) message += `- Phone: ${data.customerPhone}\n`;
+                
+                // Encode message for WhatsApp URL
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappUrl = `https://wa.me/254794367800?text=${encodedMessage}`;
+                
+                // Open WhatsApp
+                window.open(whatsappUrl, '_blank');
+                
+                // Close modal
+                closeModalFunc();
+            });
+        }
+        
+        // Smooth scrolling for anchor links
+        function setupSmoothScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+        
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            createSprinkles();
+            setupScrollAnimations();
+            setupOrderModal();
+            setupSmoothScrolling();
+        });
+    </script>
+</body>
+</html>
