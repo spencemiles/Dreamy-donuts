@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dreamy Donuts - Taste the Magic</title>
+    <link rel="icon" type="image/png" href="https://iili.io/FLEA6Tx.md.jpg">
     <meta name="description" content="Handcrafted assorted donuts made with love & a pinch of magic. Order now for delivery in Nairobi!">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -368,7 +369,7 @@
 
         /* Sweetly Gallery Section */
         .gallery-section {
-            background-color: var(--light-pink);
+            background-color: var(--dark-pink);
         }
 
         .gallery-grid {
@@ -571,59 +572,72 @@
             color: var(--pink);
         }
 
-        /* TikTok Section */
-        .tiktok-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            position: relative;
-        }
+/* TikTok Section */
+.tiktok-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+}
 
-        .tiktok-carousel {
-            display: flex;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            gap: 1.5rem;
-            padding: 1rem 0;
-            scrollbar-width: none; /* Firefox */
-            -ms-overflow-style: none; /* IE and Edge */
-        }
+.tiktok-carousel {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 1.5rem;
+    padding: 1rem 0;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
 
-        .tiktok-carousel::-webkit-scrollbar {
-            display: none; /* Chrome, Safari, Opera */
-        }
+.tiktok-carousel::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
 
-        .tiktok-video {
-            scroll-snap-align: start;
-            flex: 0 0 300px;
-            height: 500px;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
+.tiktok-video {
+    scroll-snap-align: start;
+    flex: 0 0 300px;
+    height: 500px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    background: #000; /* So empty spaces are black */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-        .tiktok-video iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
+.tiktok-video iframe {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Makes video/image fill the box */
+    border: none;
+}
 
-        .tiktok-handle {
-            text-align: center;
-            margin-top: 2rem;
-        }
+.tiktok-handle {
+    text-align: center;
+    margin-top: 2rem;
+}
 
-        .tiktok-handle a {
-            color: var(--pink);
-            text-decoration: none;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
+.tiktok-handle a {
+    color: var(--pink);
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
 
-        .tiktok-handle i {
-            font-size: 1.5rem;
-        }
+.tiktok-handle i {
+    font-size: 1.5rem;
+}
+.tiktok-video iframe,
+.tiktok-video img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Shows the full image without cropping */
+    display: block;
+    background: #fff; /* Optional: adds a clean background behind images */
+}
 
         /* Contact Section */
         .contact-container {
@@ -1038,7 +1052,7 @@
             <ul id="navMenu">
                 <li><a href="#home"><i class="fas fa-home"></i><span>Home</span></a></li>
                 <li><a href="#donuts"><i class="fas fa-cookie-bite"></i><span>Donuts</span></a></li>
-                <li><a href="#pricing"><i class="fas fa-shopping-cart"></i><span>Order Now</span></a></li>
+                <li><a href="#pricing"><i class="fas fa-shopping-cart"></i><span>Order</span></a></li>
                 <li><a href="#sweetly"><i class="fas fa-heart"></i><span>Sweetly</span></a></li>
                 <li><a href="#about"><i class="fas fa-info-circle"></i><span>About</span></a></li>
                 <li><a href="#contact"><i class="fas fa-envelope"></i><span>Contact</span></a></li>
@@ -1192,7 +1206,7 @@
     <!-- Pricing Section -->
     <section id="pricing" style="background-color: var(--light-pink);">
         <div class="section-title">
-            <h2>Sweet Prices for Sweeter Moments</h2>
+            <h2 style="color: var(--dark-pink);">Sweet Prices for Sweeter Moments</h2>
         </div>
         
         <div class="pricing-container">
@@ -1262,7 +1276,6 @@
     <section id="sweetly" class="gallery-section">
         <div class="section-title">
             <h2>Sweetly</h2>
-            <p>Our delicious creations in all their glory</p>
         </div>
         
         <div class="gallery-grid">
@@ -1359,48 +1372,43 @@
         </div>
     </section>
 
-    <!-- TikTok Section -->
-    <section id="tiktok">
-        <div class="section-title">
-            <h2>Watch the Magic</h2>
-        </div>
-        
-        <div class="tiktok-container">
-            <div class="tiktok-carousel">
-                <!-- TikTok Video 1 -->
-                <div class="tiktok-video">
-                    <iframe src="https://www.tiktok.com/embed/v2/7326914567898762241" frameborder="0" allowfullscreen></iframe>
-                </div>
-                
-                <!-- TikTok Video 2 -->
-                <div class="tiktok-video">
-                    <iframe src="https://www.tiktok.com/embed/v2/7326914567898762242" frameborder="0" allowfullscreen></iframe>
-                </div>
-                
-                <!-- TikTok Video 3 -->
-                <div class="tiktok-video">
-                    <iframe src="https://www.tiktok.com/embed/v2/7326914567898762243" frameborder="0" allowfullscreen></iframe>
-                </div>
-                
-                <!-- TikTok Video 4 -->
-                <div class="tiktok-video">
-                    <iframe src="https://www.tiktok.com/embed/v2/7326914567898762244" frameborder="0" allowfullscreen></iframe>
-                </div>
-                
-                <!-- TikTok Video 5 -->
-                <div class="tiktok-video">
-                    <iframe src="https://www.tiktok.com/embed/v2/7326914567898762245" frameborder="0" allowfullscreen></iframe>
-                </div>
-            </div>
-            
-            <div class="tiktok-handle fade-in delay-1">
+<!-- TikTok & Instagram Section -->
+<section id="tiktok">
+    <div class="section-title">
+        <h2>Watch the Magic</h2>
+    </div>
+    
+    <div class="tiktok-container">
+        <div class="tiktok-carousel">
+            <!-- TikTok Preview 1 -->
+            <div class="tiktok-video">
                 <a href="https://www.tiktok.com/@dreamy.donuts1" target="_blank">
-                    <i class="fab fa-tiktok"></i>
-                    @dreamy.donuts1
+                    <img src="https://images.pexels.com/photos/3338677/pexels-photo-3338677.jpeg" alt="Dreamy Donuts TikTok">
+                </a>
+            </div>
+                <div class="tiktok-video">
+                <a href="https://www.tiktok.com/@dreamy.donuts1" target="_blank">
+                    <img src="https://images.pexels.com/photos/3338681/pexels-photo-3338681.jpeg" alt="Dreamy Donuts TikTok">
+                </a>
+            </div>
+                <div class="tiktok-video">
+                <a href="https://www.instagram.com/dreamy.donuts1?igsh=MTB5Y3ZvYmg1bGFyMQ==" target="_blank">
+                    <img src="https://images.pexels.com/photos/3060255/pexels-photo-3060255.jpeg" alt="Dreamy Donuts TikTok">
+                </a>
+            </div>
+                <div class="tiktok-video">
+                <a href="https://www.instagram.com/dreamy.donuts1?igsh=MTB5Y3ZvYmg1bGFyMQ==" target="_blank">
+                    <img src="https://images.pexels.com/photos/27549054/pexels-photo-27549054.jpeg" alt="Dreamy Donuts TikTok">
                 </a>
             </div>
         </div>
-    </section>
+        
+
+
+    </div>
+</section>
+
+
 
     <!-- Contact Section -->
     <section id="contact" style="background-color: var(--white);">
@@ -1710,5 +1718,155 @@
             setupSmoothScrolling();
         });
     </script>
+    <!DOCTYPE html>
+<html>
+<head>
+    <style>
+        /* Floating Ad Card Styles */
+        .phillcode-ad {
+            position: fixed;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            z-index: 9999;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+        
+        .phillcode-ad.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .phillcode-ad .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: #888;
+            padding: 5px;
+            line-height: 1;
+        }
+        
+        .phillcode-ad .close-btn:hover {
+            color: #333;
+        }
+        
+        .phillcode-ad h3 {
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+            font-size: 1.4rem;
+            padding-right: 20px;
+        }
+        
+        .phillcode-ad p {
+            margin: 0 0 15px 0;
+            color: #7f8c8d;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        
+        .phillcode-ad .services {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .phillcode-ad .service-tag {
+            background: #f1f5f9;
+            color: #334155;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .phillcode-ad .cta-btn {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        
+        .phillcode-ad .cta-btn:hover {
+            background: #2563eb;
+        }
+        
+        /* Mobile Styles */
+        @media (max-width: 768px) {
+            .phillcode-ad {
+                width: 65%;
+                left: 50%;
+                transform: translateX(-50%) translateY(20px);
+                bottom: 20px;
+            }
+            
+            .phillcode-ad.show {
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+        
+        /* Desktop Styles */
+        @media (min-width: 769px) {
+            .phillcode-ad {
+                width: 10cm;
+                height: 5cm;
+                right: 20px;
+                bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="phillcode-ad" id="phillcodeAd">
+        <button class="close-btn" id="closeAdBtn">×</button>
+        <h3>Phillcode - Digital Solutions</h3>
+        <p>Expert marketing, web development, and software solutions tailored to grow your business.</p>
+        <div class="services">
+            <span class="service-tag">Marketing</span>
+            <span class="service-tag">Web Development</span>
+            <span class="service-tag">Software</span>
+        </div>
+        <a href="https://spencemiles.github.io/Phillcode/" class="cta-btn" target="_blank">Learn More</a>
+    </div>
+
+    <script>
+        // Show ad with animation on every page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const ad = document.getElementById('phillcodeAd');
+            const closeBtn = document.getElementById('closeAdBtn');
+            
+            // Show ad on every load (but still respect if user closes it during this session)
+            setTimeout(() => {
+                if (ad.style.display !== 'none') {
+                    ad.classList.add('show');
+                }
+            }, 1000);
+            
+            // Close button functionality (only hides for current session)
+            closeBtn.addEventListener('click', function() {
+                ad.classList.remove('show');
+                setTimeout(() => {
+                    ad.style.display = 'none';
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
 </body>
 </html>
